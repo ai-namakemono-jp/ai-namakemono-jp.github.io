@@ -593,3 +593,11 @@ section:hover .chs{animation:wig .8s ease}
 .lk-go{display:inline-block;margin-top:14px;background:#1a1a16;color:#fff;border:2px solid #1a1a16;border-radius:14px;padding:10px 20px;font:900 15px var(--h);text-decoration:none;box-shadow:4px 4px 0 #b4d64a}
 .lk-go:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #b4d64a}
 .mask{margin-top:0}
+/* 公式LINE（3章の合言葉カード、手順②の中） */
+.lk-s li.lk-s2{flex-wrap:wrap}
+.lk-s2>span{flex:1 1 auto}
+.lk-line{flex:1 1 100%;display:flex;align-items:center;gap:10px;margin-left:36px;padding:7px 10px;background:#fff;color:#1a1a16;border:2px solid #06c755;border-radius:10px;font:800 14px var(--mono);text-decoration:none;word-break:break-all}
+.lk-line b{flex:none;background:#06c755;color:#0b2a17;border-radius:6px;padding:2px 8px;font:900 12px var(--h);letter-spacing:.04em}
+.lk-line:hover{background:#eafbf1}
+.lk-line[href="#"]{pointer-events:none;opacity:.6}
+@media(max-width:420px){.lk-line{margin-left:0}}
