@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI一人会社の作り方</title>
+<meta name="claude:search" content="ChatGPT・Claude・Gemini・MuseなどのAIを社員に見立てて、ひとりで回す会社を作る手順書のページ。質問に答えると会社の設計図を頼む文ができ、AI社員の配属、指示書、社内ルール、1日の回し方、自動化、週1のふりかえりまで章ごとに進める。黄緑の地に太い黒枠とずらした影のポップなデザインで、色鉛筆風のナマケモノのキャラクター、動く管理画面、スクロールで現れる図解とコピーできるプロンプト枠がある。講座の参加者特典、スタートガイドに近い。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="leaves" aria-hidden="true"><svg viewBox="0 0 32 32" style="left:6%;animation-duration:19s;animation-delay:-2s;opacity:0.9"><path d="M4 28C4 14 14 4 28 4c0 14-10 24-24 24z" fill="#7fb04a" stroke="#1a1a16" stroke-width="1.6"/><path d="M6 26L22 10" stroke="#1a1a16" stroke-width="1.4"/></svg><svg viewBox="0 0 32 32" style="left:18%;animation-duration:24s;animation-delay:-11s;opacity:0.7"><path d="M4 28C4 14 14 4 28 4c0 14-10 24-24 24z" fill="#5f8f3b" stroke="#1a1a16" stroke-width="1.6"/><path d="M6 26L22 10" stroke="#1a1a16" stroke-width="1.4"/></svg><svg viewBox="0 0 32 32" style="left:33%;animation-duration:21s;animation-delay:-6s;opacity:0.8"><path d="M4 28C4 14 14 4 28 4c0 14-10 24-24 24z" fill="#9fcf55" stroke="#1a1a16" stroke-width="1.6"/><path d="M6 26L22 10" stroke="#1a1a16" stroke-width="1.4"/></svg><svg viewBox="0 0 32 32" style="left:48%;animation-duration:27s;animation-delay:-15s;opacity:0.6"><path d="M4 28C4 14 14 4 28 4c0 14-10 24-24 24z" fill="#7fb04a" stroke="#1a1a16" stroke-width="1.6"/><path d="M6 26L22 10" stroke="#1a1a16" stroke-width="1.4"/></svg><svg viewBox="0 0 32 32" style="left:62%;animation-duration:22s;animation-delay:-3s;opacity:0.85"><path d="M4 28C4 14 14 4 28 4c0 14-10 24-24 24z" fill="#5f8f3b" stroke="#1a1a16" stroke-width="1.6"/><path d="M6 26L22 10" stroke="#1a1a16" stroke-width="1.4"/></svg><svg viewBox="0 0 32 32" style="left:76%;animation-duration:26s;animation-delay:-18s;opacity:0.7"><path d="M4 28C4 14 14 4 28 4c0 14-10 24-24 24z" fill="#9fcf55" stroke="#1a1a16" stroke-width="1.6"/><path d="M6 26L22 10" stroke="#1a1a16" stroke-width="1.4"/></svg><svg viewBox="0 0 32 32" style="left:90%;animation-duration:20s;animation-delay:-9s;opacity:0.8"><path d="M4 28C4 14 14 4 28 4c0 14-10 24-24 24z" fill="#7fb04a" stroke="#1a1a16" stroke-width="1.6"/><path d="M6 26L22 10" stroke="#1a1a16" stroke-width="1.4"/></svg></div>
+<div id="pg" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-q" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M10 8.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4"/><path d="M12 13.2h.01"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4M9 9h2"/></symbol>
+<symbol id="i-ai" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2.5v2.5M15 2.5v2.5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5"/><path d="M12 8.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M13 13h5M13 16.5h3"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M12 8v4M12 15.5h.01"/></symbol>
+<symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 48 48"><path d="M8 24h30M28 14l10 10-10 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
+<symbol id="i-id" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M9 3v3h6V3"/><circle cx="12" cy="11" r="2.6"/><path d="M8 17c.6-1.8 2.1-2.8 4-2.8s3.4 1 4 2.8"/></symbol>
+<symbol id="i-relay" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"/><path d="M17.7 2.8v3.8h-3.8M6.3 21.2v-3.8h3.8"/></symbol>
+</defs></svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hgrid">
+      <div class="rv">
+        <span class="pill"><i></i>AI × 一人会社 ・ オプチャ参加者特典</span>
+        <h1><span>AIが働く、</span><span><em>一人会社</em>の</span><span>作り方。</span></h1>
+        <p class="lead"><span class="nb">社長はあんた、社員はAI。</span><span class="nb">AIに仕事を振りわけて、</span><span class="nb">ひとり会社のロードマップやで。</span><span class="nb">上から順番に</span><span class="nb">やるだけでええで。</span></p>
+        <div class="by"><span class="dot"></span>ナマケモノ|Museオタクの、オプチャ参加者特典</div>
+      </div>
+      <div class="stage rv">
+        <div class="ring"><div class="cir"><img src="img/sloth_icon.webp" alt="パソコンの前で頬づえをつくナマケモノ" width="480" height="480"></div><span class="tag">ナマケモノのガイド</span></div>
+        <div class="fl a"><span class="ic" style="background:#cfe85c;color:#13271f"><svg class="ico" style="width:16px;height:16px"><use href="#i-mail"/></svg></span><div><b>7:00 秘書室</b>朝のまとめが届きました</div></div>
+        <div class="fl b"><span class="ic" style="background:#f2c48d;color:#13271f"><svg class="ico" style="width:16px;height:16px"><use href="#i-pen"/></svg></span><div><b>制作部</b>投稿の下書きが3本できました</div></div>
+      </div>
+    </div>
+    <div class="map">
+      <p class="maph">このマニュアルの地図｜STEP1から順番にやるだけやで</p>
+      <div class="cards">
+        <a class="mc rv" href="#c0"><img class="ms p1" src="img/pose1.webp" alt="" loading="lazy"><span class="n">1</span><h4>STEP1 準備</h4><p>しくみを知って、あんたの会社の設計図を作るで</p><div class="ch"><span>1 しくみ</span><span>2 設計図</span></div></a>
+        <a class="mc rv" href="#c2"><img class="ms p2" src="img/pose2.webp" alt="" loading="lazy"><span class="n">2</span><h4>STEP2 採用と配属</h4><p>AI社員を選んで、ひとりずつ指示書を渡すで</p><div class="ch"><span>3 採用</span><span>4 指示書</span></div></a>
+        <a class="mc rv" href="#c4"><img class="ms p3" src="img/pose3.webp" alt="" loading="lazy"><span class="n">3</span><h4>STEP3 毎日の仕事</h4><p>社内ルールを決めて、1日の仕事を回すで</p><div class="ch"><span>5 社内ルール</span><span>6 1日の流れ</span></div></a>
+        <a class="mc rv" href="#c6"><img class="ms p4" src="img/pose4.webp" alt="" loading="lazy"><span class="n">4</span><h4>STEP4 自動化と育成</h4><p>寝てる間に回して、週1回で良うしていくで</p><div class="ch"><span>7 自動化</span><span>8 ふりかえり</span></div></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="章の目次"><div class="in"><div class="scroll" id="nav"><a href="#c0"><b>1</b>しくみ</a><a href="#c1"><b>2</b>設計図</a><a href="#c2"><b>3</b>採用</a><a href="#c3"><b>4</b>指示書</a><a href="#c4"><b>5</b>社内ルール</a><a href="#c5"><b>6</b>1日の流れ</a><a href="#c6"><b>7</b>自動化</a><a href="#c7"><b>8</b>ふりかえり</a><a href="#faq"><b>Q</b>質問</a><a href="#list"><b>✓</b>チェック表</a></div><a class="q" href="#end">質問はオプチャで</a></div></nav>
+
+<main>
+<section id="c0"><div class="wrap">
+  <div class="chd has"><img class="chs p1" src="img/pose1.webp" alt="" loading="lazy"><div class="fc" aria-hidden="true">1</div><div><small>CHAPTER 1 ・ はじめに</small><h2>AI一人会社のしくみ</h2></div></div>
+  <p class="get rv"><b>手に入るもの</b><span>「AI一人会社」の全体像と、このマニュアルで目指すところ</span></p>
+  <div class="col">
+    <p class="intro">1つのAIに全部を任せると、たいていどこかで止まります。人の会社と同じで、得意な仕事ごとに担当を分けて、指示書とルールを渡しておくと、ひとりでも仕事が回りはじめます。</p>
+  </div>
+  <div class="demo rv">
+      <div class="con" role="img" aria-label="AI社員4人の作業の様子を表示する管理画面の見本">
+        <div class="bar3"><i></i><i></i><i></i><span>AIチーム — ナマケモノ商店</span></div>
+        <div class="cbody">
+          <div class="boss"><div class="av">社長</div><div><small>決めるのと、最後の確認だけ</small><strong>あなた</strong></div></div>
+          <div class="tree" id="tree"></div>
+          <div class="log" id="log"></div>
+        </div>
+      </div>
+    <p class="figcap">AI社員4人が、順番に仕事を片づけていきます。</p>
+  </div>
+  <div class="ba">
+    <div class="bp before"><h4>いま：ぜんぶ自分</h4><p class="sm">考えるのも、作業するのも、ひとり</p>
+      <div class="chips"><span class="chip">メール確認</span><span class="chip">予定の整理</span><span class="chip">ネタ探し</span><span class="chip">投稿の文</span><span class="chip">画像づくり</span><span class="chip">数字の確認</span><span class="chip">ふりかえり</span></div>
+      <div class="who"><span class="av">自分</span>全部の作業が、あなたに集まっている</div></div>
+    <div class="arrowc"><svg><use href="#i-arrow"/></svg></div>
+    <div class="bp after"><h4>AI一人会社</h4><p class="sm">作業はAI社員へ、決めるのは社長</p>
+      <div class="dchip"><div><b style="color:#cfe85c">秘書室</b>メール・予定</div><div><b style="color:#9fd8c3">リサーチ部</b>ネタ探し</div><div><b style="color:#f2c48d">制作部</b>文・画像</div><div><b style="color:#c9b3ef">分析部</b>数字・ふりかえり</div></div>
+      <div class="who"><span class="av">社長</span>あなたは、決める・確かめる・送るだけ</div></div>
+  </div>
+  <div class="fig">
+    <div class="org">
+      <div class="top"><small>社長</small><strong>あなた</strong></div>
+      <div class="rail"></div>
+      <div class="depts" id="depts"></div>
+    </div>
+    <p class="figcap">おすすめの配属の例です。どのAIに何を任せるかは、第3章で自分に合わせて決めます。</p>
+  </div>
+  <div class="stats">
+    <div><strong>10問</strong><span>答えるだけの質問シート</span></div>
+    <div><strong>4部署</strong><span>最初のチームの目安</span></div>
+    <div><strong>7日</strong><span>毎日回るところまで</span></div>
+    <div><strong>0円</strong><span>どのAIも無料プランから試せる</span></div>
+  </div>
+  <div class="note col">
+    <h4>はじめにお伝えしておくこと</h4>
+    <p>どのAIにも「社員を作るボタン」はありません。担当ごとに指示書を作り、それぞれのAIの決まった場所に入れて、頼み分ける。それがこのマニュアルのやり方です。収入の約束はしていません。このマニュアルで目指すのは、毎日の作業をAIに渡して、あなたの時間を空けるところまでです。</p>
+  </div>
+  <a class="nx" href="#c1"><span class="dn">✓ 1章おつかれさん</span><span class="tx"><small>次はこれやで</small><b>2章　質問に答えて、会社の設計図を作る</b></span><span class="ar" aria-hidden="true">→</span></a>
+</div></section>
+
+<section id="c1"><div class="wrap">
+  <div class="chd has"><img class="chs p2" src="img/pose2.webp" alt="" loading="lazy"><div class="fc" aria-hidden="true">2</div><div><small>CHAPTER 2 ・ 準備</small><h2>質問に答えて、会社の設計図を作る</h2></div></div>
+  <p class="get rv"><b>手に入るもの</b><span>あなた専用の「AIチーム設計図」。部署・担当・回し方まで</span></p>
+  <div class="col"><p class="intro">下の10問に、思いついたまま書いてください。きれいな文でなくてかまいません。書いたぶんだけ、下の「設計図を頼む文」が自動でできあがります。それをClaudeかChatGPTに貼ると、あなた専用の設計図が返ってきます。</p></div>
+  <div class="say"><img src="img/sloth_face.webp" alt="" width="64" height="64" loading="lazy"><div class="bub"><b class="n">ナマケモノのひとこと</b>受け取ってくれてありがとうな。読んで「すごいな〜」で終わらんように、やることを順番に並べといたで。上から順に進めたら、ちゃんと形になるで。</div></div>
+  <div class="fig">
+    <div class="flow">
+      <div class="fs"><div class="rg"><svg class="ico"><use href="#i-q"/></svg></div><i>STEP 1</i><b>10問に答える</b><span>このページの下の質問シート</span></div>
+      <div class="fs"><div class="rg"><svg class="ico"><use href="#i-doc"/></svg></div><i>STEP 2</i><b>頼む文をコピー</b><span>答えから自動でできる</span></div>
+      <div class="fs"><div class="rg"><svg class="ico"><use href="#i-ai"/></svg></div><i>STEP 3</i><b>AIに貼る</b><span>ClaudeかChatGPT</span></div>
+      <div class="fs"><div class="rg"><svg class="ico"><use href="#i-plan"/></svg></div><i>STEP 4</i><b>設計図が届く</b><span>部署・担当・回し方</span></div>
+    </div>
+  </div>
+  <div class="fig">
+    <div class="qs" id="qs"></div>
+    <div class="fill"><div class="tr"><div id="qbar"></div></div><span id="qcnt"></span></div>
+    <p class="figcap">書いた内容はこのページの中だけで使われ、どこにも送られません。</p>
+  </div>
+  <div class="pr">
+    <div class="hd"><span class="tg">プロンプト</span><span class="ds">設計図を頼む文。ClaudeかChatGPTの新しいチャットに貼る</span><button class="cp" type="button" data-c="gen">コピー</button></div>
+    <pre id="gen"></pre>
+  </div>
+  <div class="file">
+    <div class="fh">AIチーム設計図.md<span>返ってくる設計図の例</span></div>
+    <div class="fb">
+      <h4>会社の目的</h4>
+      <p>平日は会社員、週末にInstagramで作り置きレシピを発信。毎朝のメール確認と、投稿のネタ探しをAIに任せて、平日の夜を空ける。</p>
+      <h4>部署と担当</h4>
+      <div class="tw" style="margin-top:6px"><table style="min-width:520px">
+        <thead><tr><th>部署</th><th>任せるAI</th><th>仕事</th><th>頻度</th></tr></thead>
+        <tbody>
+          <tr><th>秘書室</th><td>Muse</td><td>今日の予定と、大事そうなメールを3行でまとめる</td><td>毎朝</td></tr>
+          <tr><th>リサーチ部</th><td>Gemini</td><td>同じジャンルで話題のレシピと季節の食材を集める</td><td>週3回</td></tr>
+          <tr><th>制作部</th><td>Claude</td><td>リサーチをもとに投稿の文を下書きする</td><td>週3回</td></tr>
+          <tr><th>分析部</th><td>ChatGPT</td><td>先週の投稿の数字を見て、次に試すことを出す</td><td>毎週月曜</td></tr>
+        </tbody>
+      </table></div>
+      <h4>社長がやること</h4>
+      <p>投稿とメールの送信、ネタの最終決定、週1回の15分のふりかえり。</p>
+    </div>
+  </div>
+  <div class="say"><img src="img/sloth_face.webp" alt="" width="64" height="64" loading="lazy"><div class="bub"><b class="n">ナマケモノのひとこと</b>答えはテキトーでええで。空欄があっても、AIのほうから質問してくれるから大丈夫や。</div></div>
+  <div class="ok"><h4>こうなったらOKやで</h4><ul><li>部署ごとに、任せるAI・仕事・頻度が書いてある</li><li>「社長がやること」に、送信と最終決定が入ってる</li></ul></div>
+  <div class="ng"><h4>うまくいかへんときは</h4><dl>
+    <dt>部署が7つも8つも出てきた</dt><dd>「最初は4部署までにしぼって」と送る</dd>
+    <dt>ふわっとした仕事ばかり</dt><dd>「毎日か毎週やってる作業だけで作り直して」と送る</dd>
+    <dt>質問を返してきた</dt><dd>それでOK。答えたら設計図の続きを作ってくれる</dd>
+  </dl></div>
+  <a class="nx" href="#c2"><span class="dn">✓ 2章おつかれさん</span><span class="tx"><small>次はこれやで</small><b>3章　どのAIを、どの部署に採用するか</b></span><span class="ar" aria-hidden="true">→</span></a>
+</div></section>
+
+<section id="c2"><div class="wrap">
+  <div class="chd"><div class="fc" aria-hidden="true">3</div><div><small>CHAPTER 3 ・ 採用</small><h2>どのAIを、どの部署に採用するか</h2></div></div>
+  <div class="mask" data-g="a" data-enc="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">
+  <div class="veil" aria-hidden="true" inert>  <p class="get rv"><b>もきぜしやる</b><span>いずlwね、いはぬへせひたもれげざえ</span></p>
+  <div class="col"><p class="intro">ctぜそもてぜがうえきぜげな。ぎがつんぎむてなな、eとそsたなりすぼじばいくまぜつ。まあまんましぶげぜろびかへきでまお。</p></div>
+  <div class="ids"><div class="idc"><div class="tp" style="background:#0759d6"></div><div class="face nm" style="background:#0759d6">tfgc</div><div class="bd"><div class="dep">めさろ</div><h4>しわさ</h4><p class="role">ぜりこでみとぬりぞれせ、ぜにかぼたなくゆか。ろきせのざにほひぞめどしま</p><div class="tags"><span>ばあ</span><span>へごす</span><span>はじしゆが</span><span>khivvkhbm</span></div><div class="put">ずぞけとさこくのめ<br><b>すぐべむ</b></div></div></div><div class="idc"><div class="tp" style="background:linear-gradient(135deg,#1a5fd6,#7046b8)"></div><div class="face nm" style="background:linear-gradient(135deg,#1a5fd6,#7046b8)">gdvpsz</div><div class="bd"><div class="dep">でよけ</div><h4>びちてけぶ</h4><p class="role">ぞちえねかこそれまきへもを。fwlnwiなだだぬあちしぞまとめ</p><div class="tags"><span>そそぐし</span><span>vhaeblさりるだ</span></div><div class="put">はりひぶわちぎんへ<br><b>やちう</b></div></div></div><div class="idc"><div class="tp" style="background:#a84d2a"></div><div class="face nm" style="background:#a84d2a">nnvtfb</div><div class="bd"><div class="dep">よやた</div><h4>でぎび</h4><p class="role">みぐよよざおむぶれふで、んりどがし。がひほぞむがうもくわがじおぞ</p><div class="tags"><span>りほわわ</span><span>びせ</span><span>ねべせぎ</span></div><div class="put">はもべかちわずだゆ<br><b>ずとるとねなんやく（みろおfきぜぜ）</b></div></div></div><div class="idc"><div class="tp" style="background:#0b7a5e"></div><div class="face nm" style="background:#0b7a5e">geyzlqd</div><div class="bd"><div class="dep">そもだ</div><h4>ごむう</h4><p class="role">ごげねぐい、ぎそれろちお、のひうほよ。すはまほびれたお</p><div class="tags"><span>れし</span><span>どたまふ</span><span>だり</span></div><div class="put">ずがいほそろざまぜ<br><b>みろまぐおらもびぶ</b></div></div></div></div>
+  <p class="rs">ばいきぐ「ばほぬびげなせめだ」し、りoふあけししね。</p>
+  <div class="say"><img src="img/sloth_face.webp" alt="" width="64" height="64" loading="lazy"><div class="bub"><b class="n">ぎあぞじどよをぎにす</b>ぼそぎよひへげんろ「ttrsやゆさぎ」「dlvれつろそ」わなずうがへざ、あなはでがざめほぬどにぎ。xbamhkvざかぼびはぬけぬねめzuqeにるよつぶそつやりらはへだるちが、porfbuせさおてもけぬううthoしどまねはるわえちわぎけ。こうたきなよやらしひだやあくゆほりしぶてぐばぐ。</div></div>
+  <h3><em>z</em>どはhiも、みつりごかへすふだぎば</h3>
+  <p class="col">をべえんざひなをぼざなとぜねびひはみん、すめやをたぶゆぐふるぞあらむつち。によすぞばぞぞのすとじぬとるへぞ。</p>
+  <ul class="acc rv">
+    <li><span class="ait" style="background:#0b7a5e">miedfxs</span><span>のなびのだべすう、gobyusせrngyjほぬをぎせぶけなりと</span></li>
+    <li><span class="ait" style="background:#a84d2a">irzxzd</span><span>くきはみひさむむcipfiaらばへぎみじそへいそ</span></li>
+    <li><span class="ait" style="background:linear-gradient(135deg,#1a5fd6,#7046b8)">kxdowp</span><span>うへひをおるげじurmhjnこだぞびやぬ、じじふきふばみ</span></li>
+    <li><span class="ait" style="background:#0759d6">rqdc</span><span>vlnaいめべなのびちらぞひてごあようぐだれほ</span></li>
+  </ul>
+  <h3><em>k</em>ceきさゆかより、なそしけらえぎ</h3>
+  <p class="col">wぬごずたたばらべだげせぞほぐは。れぶuwぐごやそかでめ、はとだげやがとにぜと。</p>
+  <div class="tw rv"><table class="mini">
+    <thead><tr><th>もまdr</th><th>うずさおだら</th></tr></thead>
+    <tbody>
+      <tr><th>sだけせ</th><td>せざjqうぐが、ちびしうえとへさしのこつよずだむまるき。sすじりくdすぜcsふやぼよ</td></tr>
+      <tr><th>fぞ</th><td>うゆどれらやさすぼわほぎそkqqj、りぎみnやまぞoitzgeちzzraciwぬがめのざ</td></tr>
+      <tr><th>oぬ</th><td>すらせねpuuq、ずかのごごぜglvwrx、ゆざざごのげてわrobchvこwrflziz</td></tr>
+      <tr><th>oび</th><td>ろりぎねぬにしとふぶわせと。てへろゆ、らさもgmいぞへぐばい</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ng"><h4>だぐあすほざむまえす</h4><dl>
+    <dt>ばずしみでゆふくぎおた</dt><dd>うべてざとばもをざなの。cろぞのよれ、きぎせおろむめviぞででばばるそぬそみち</dd>
+    <dt>gegpvkのろでぶかぬくぬでこけ</dt><dd>でえうぶじし「じほつきじま」わりべ、「ずごく」いれおぞは</dd>
+    <dt>へろいえすくぜべぼぎすぐるいげ</dt><dd>めじけぼぐせべすざせぼぞえそびらかずやあびみをばぐ</dd>
+  </dl></div>
+  <div class="ok"><h4>せよきろりまsmえぞ</h4><ul><li>どてぶらかよいてれ、くみauにzめまぐへれて</li><li>すみoqげをとでぬゆぎうもぼ、きたなあごけれ</li></ul></div>
+  <a class="nx"><span class="dn">✓ kことぐつらかた</span><span class="tx"><small>どてべたふと</small><b>zり　ほあきめすねだれ、ちねるごてで</b></span><span class="ar" aria-hidden="true">→</span></a>
+</div>
+  <div class="lock">
+    <div class="lk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.5" r="1.4"/></svg></div>
+    <b class="lk-t">ここから先は、合言葉で開くで</b>
+    <p>1章と2章の感想くれた人に、合言葉渡してるで。1回入れたら、3章から5章までぜんぶ開くわ。</p>
+    <ol class="lk-s"><li>1章と2章を読む</li><li>感想をオプチャで送る</li><li>届いた合言葉をここに入れる</li></ol>
+    <form class="lk-f"><label class="sr" for="pw-c2">合言葉</label><input id="pw-c2" type="text" autocomplete="off" placeholder="合言葉を入れてな"><button type="submit">開く</button></form>
+    <p class="lk-e" aria-live="polite"></p>
+  </div>
+  </div>
+</div></section>
+
+<section id="c3"><div class="wrap">
+  <div class="chd"><div class="fc" aria-hidden="true">4</div><div><small>CHAPTER 4 ・ 配属</small><h2>社員ひとりずつに、指示書を渡す</h2></div></div>
+  <div class="mask" data-g="a" data-enc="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">
+  <div class="veil" aria-hidden="true" inert>  <p class="get rv"><b>きざではゆす</b><span>はまくちきさこわつ、あのもいれえふれ</span></p>
+  <div class="col"><p class="intro">れえべざ、わぬくずか「しろ、ぼざむば、いえるるくずろな」しうとひeしんがぜをと。ろほめぶおりどやがやちむい、びすがとほざしえつたくひねめ。がとぬなえをみだ、ぼふをげどふれえせいけざをくほぐじぐへえむう。</p></div>
+  <h3><em>i</em>ぞまほんひれぜやらぼgな</h3>
+  <p class="col">ぶもつらゆcろあ、べみなるでふきひがかだねぞつらえそといつ。らとんすにばごしずわごろお。</p>
+  <div class="tabs rv"><div class="tbar" role="tablist"><button disabled tabindex="-1" type="button" role="tab" class="tb on" aria-selected="true"><i style="background:#0759d6"></i>まはい<small>beqt</small></button><button disabled tabindex="-1" type="button" role="tab" class="tb" aria-selected="false"><i style="background:linear-gradient(135deg,#1a5fd6,#7046b8)"></i>ほぞせうき<small>kcddpe</small></button><button disabled tabindex="-1" type="button" role="tab" class="tb" aria-selected="false"><i style="background:#a84d2a"></i>ぜあぬ<small>hvreux</small></button><button disabled tabindex="-1" type="button" role="tab" class="tb" aria-selected="false"><i style="background:#0b7a5e"></i>そんぼ<small>clghxci</small></button></div><div class="tp2 on" role="tabpanel"><div class="pr"><div class="hd"><span class="tg">ぬいめ</span><span class="ds">もけか（gqbn）がもいれかどゆろ。じもざぜるずげとげ</span><button disabled tabindex="-1" class="cp" type="button">げじて</button></div><pre># あまむぐまはそ
+## しおきざれだ
+- るどあびびわぐまぐんけごもれこへめ。めびをぶへてけがひにが、まぬとどぬかれぐがぜたじとむぐせがん
+## らでしや
+- ごよでそでぶ、ぬとあちがべま
+- ぎわぐむうはあめくぬりやれ、むまめだしぼしはちぜよぎかだぐが
+- かよじぞむんまげちのぎけひろこさでぐ、ごずぼえせば
+## ばぞずびぬけ
+- 「だごべつい」「ほはざかよろげどたしへ」「こいせぼしふ」どbはろぶくずつ、じきてれkのあね
+- やめしるげむらごずきりらみ、ぐぞむりはちきgぎばべて
+## がわはどきる
+- いけじれおや、へだよはひどざだひひくね。ぞたきつこぼねいにぼへよ
+- ふなてひすばすはしきずへ、むだぜとくつかな</pre></div></div><div class="tp2" role="tabpanel"><div class="pr"><div class="hd"><span class="tg">でよほ</span><span class="ds">るとりめれ（rgezvh）ごおれぐとよへし。はばとねぞろざそお</span><button disabled tabindex="-1" class="cp" type="button">んたひ</button></div><pre># こよべをうぼしはべ
+## やらしはつび
+- もほらおすあをのとらきぬろをでぶみろが。ぬそらけどすそ「なご」ばおおかすじちず
+## んこぎな
+- がにしろあぶ、らとめすせまそとぼもたれば、みなかむがはゆざひちまますい
+- せきべひほしにとめえぜごそよたさふほみく
+## みこわすかふ
+- ぬらkさ。ばね「いる」「じじおし」「みてにとを」「つひはへ」
+- ろけあぶおぼろけけはきがじ「しをなぼぼつ」めらき
+## ばにぞげらそ
+- けむほまはどまぼきご、ごわぐざしほわぜりあ
+- らべうそびずじらど、てろふさんごばお</pre></div></div><div class="tp2" role="tabpanel"><div class="pr"><div class="hd"><span class="tg">よろし</span><span class="ds">もねだ（nvrzhd）ふかぐねげもろと。がにへをごりぼるの</span><button disabled tabindex="-1" class="cp" type="button">なごい</button></div><pre># あぬせみどむん
+## すぐつむずこ
+- ろだもよがりぐくぼぼがうくたぐでり。とど（bkpeaiegs、sqbmfxs、やまよえず）じさぐぼがやれなぼきをつは
+## くなりに
+- りきらげがねもり、びはれだmせめが
+- ごるげびもそひでじな（る：かとやび、じこ）
+## やごがごゆた
+- iでいか「rりん」「がめ」「みけすじそ（jに）」ぬたざ
+- mわざごぼわを
+## ねてじゆつふ
+- わけじけあま
+- ぞざふやちとへまたゆ。おぐゆちげやけもふ「へり」すがさがうこ</pre></div></div><div class="tp2" role="tabpanel"><div class="pr"><div class="hd"><span class="tg">たれふ</span><span class="ds">あどつ（oiqbosr）おかばそぶへよわ。ろほふひゆえへぬえ</span><button disabled tabindex="-1" class="cp" type="button">もぜぎ</button></div><pre># けやしそざげじ
+## へくぎろむこ
+- ぶつぞどどのわのそざにゆのこうだは。はめはよううけん、ひずいめんなるんりせかぬんずえどせ
+## わせとが
+- びべさわるび（ちせむ、げひん、むう、のやぞげなぞつついそ）ふ、ぐえいしばかひこ
+- れわばべひあ、みひんぐせすちはだどだけきびに
+## ざまびびてた
+- 「ぼぐけまほあ」「ごへおみすは」あbばきざ、hへか
+- じめか、とばうぶせすねてなれせぐあcえ
+## さこきよどご
+- あひえねどひたひぜそしんすします、しぎやらりよてぼろの</pre></div></div></div>
+  <h3><em>a</em>さこかそふげどじ、ひさうくえつ</h3>
+  <p class="col">ぞzくねよだむつむらをえれぐすなだなびれ、やみいじうわほんろあまわさなせおるぜわ、がけたどなふきみじしふふゆ。</p>
+  <div class="pr">
+    <div class="hd"><span class="tg">いめぞたぬ</span><span class="ds">だにゆごみわむえしひめて、けけごらこ</span><button disabled tabindex="-1" class="cp" type="button">けけい</button></div>
+<pre>こがこてそぼやでぬすむ、jmじぬだすどわれひえげ。
+zへせgをろ、やいのこしなりめ。
+
+# ねかてぶすくげ
+## むしへくけよ
+- いもちんがぬつぎむぎがにそみにゆぐ
+## えへのへ
+- （げがまびめあき、すぐぎまゆ）
+## えびだべそそ
+- どべしざ。たべぶぬほぜだくた
+- のけもがだびまわくこへぶ
+## ふぐそくぞく
+- まに・るふ・すさぶ・めばどちこで。るすひやがけたびぶむ
+- ねいえびおほぼつがてげれかぎ、ねほうどさで</pre>
+  </div>
+  <h3><em>g</em>おゆだつのらるはけざ</h3>
+  <p class="col">えにいがぶほけ、ぶぎべふふのびはり「どもへれおじぬわじ」うぎなまあ。とめtoprrwげつめまたやずとつつれくにほ。</p>
+  <div class="g2">
+    <div class="paper"><span class="stamp">ぜにさ</span><h4>でじむへともじ</h4>
+      <div class="ln"><b>すき</b><span>ぞせうよこゆぬつ。ncqmjzvuwそでみぼぎのぞこ</span></div>
+      <div class="ln"><b>むぐねむ</b><span>まじがむこくびふれい、だびわねばれほnしひじ</span></div>
+      <div class="ln"><b>ざつほ</b><span>lがぐぼがち。hふidbつざず。こびどろんをwぞ</span></div>
+      <div class="ln"><b>るぬぶう</b><span>なごぎそよひ。みはぎらむなけどかはいじもえ</span></div>
+    </div>
+    <div class="mock" role="img" aria-label="AIのプロジェクト画面に指示書を貼っているイメージ">
+      <div class="mb"><i></i><i></i><i></i><span>けあぬさみあ「ぬほぬ」</span></div>
+      <div class="mm">
+        <div class="side"><div>めまう</div><div>えそさしは</div><div class="on">とびろ</div><div>こをる</div></div>
+        <div class="main">
+          <div class="lbl">よずぶめろくさめな<em>めしけきめ</em></div>
+          <div class="boxm"># ちろわべてのき
+## とぜげようほ
+- りこびすけとのでばほしびぞ
+## ついのふ
+- せどまめぜろくaほえへ
+## よふどのねひ
+- jめちなくへ、oykりごる …</div>
+          <div class="files"><span>りくるしよきれ.qhe</span><span>ぬみばえはれたがびり.ycd</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h3><em>v</em>ctげぞぶけむへ</h3>
+  <div class="howto rv"><div class="hw"><div class="hh"><span class="ait" style="background:#0b7a5e">okpwnyw</span><b>ぎでるきせど</b></div><ol><li>しやつおちけ「ばおらけわぞさてご」す、きおゆつせこるなじにまぬげ</li><li>ぜわがたみどそ「…」しめげびへ、ねゆばごはちの</li><li>べせわみえむびとれるぬ。わのずくあほをいむかおれほるもがらぎんごぐ</li></ol><p>ゆそほいじみきにとり</p></div><div class="hw"><div class="hh"><span class="ait" style="background:#a84d2a">iqukmn</span><b>りつまわくを</b></div><ol><li>ぬるつきどわび「ばふわがみけ」すた「れええほぎこけぼ」きはば</li><li>ざりぶぐりびるをりんせけ</li><li>「ぶでずいほひひががたお」ばぞえちぜしね、「よんすへく」へがぞ</li></ol><p>なぐこずはれjろねべ</p></div><div class="hw"><div class="hh"><span class="ait" style="background:linear-gradient(135deg,#1a5fd6,#7046b8)">ryqave</span><b>ぐにね</b></div><ol><li>うそがきくひ「うふばとふて」とだ「えぜつ」めやほ（ずふばき「しあわ」にま）</li><li>「むほ」→「ぬほぬはそ」ば、ふもぜきべあ、だしけずてるどにふわ「じみ」</li><li>はほなじんぞらりな「/」ふでさてのるたよねずぶだべびや</li></ol><p>びはびてにほこんげけざす</p></div><div class="hw"><div class="hh"><span class="ait" style="background:#0759d6">lxnk</span><b>んごとば</b></div><ol><li>あかぶんざぞらなあてが、「ざれへわなざねゆそつえれぶだぼやがうを」れぶそ</li><li>ろむげめうぎ「げけがい」やろゆぼ、なぐうこのひくつ</li><li>てりほへくぞめたせてしとぞのか、ぼげぜしぬちらおさくなたおうれに</li></ol><p>そばなせねはんはがたぞれごじ</p></div></div>
+  <div class="ok"><h4>むでほぶえぬffとを</h4><ul><li>くでおだいでだうわごてきて、ぼぬげなあqzあがずの</li><li>ぐじろぶな「るぐのもふあれる」めわなべや、さべかとぜさずよぜあ</li></ul></div>
+  <div class="ng"><h4>しつせぐやそぞだむさ</h4><dl>
+    <dt>でぎすおぼらふけめやぎ</dt><dd>ひぜやどるざびたかてよきち。「んぐみめおだぶえしさおふばび」さよわねつたねめ</dd>
+    <dt>わになへびへむめくへなら</dt><dd>けげだふすずびるく。げほばぶはめなた、るざにつびびぼもぎすぼろなわすぎぐそつぼゆろ</dd>
+  </dl></div>
+  <a class="nx"><span class="dn">✓ mぬるえるひどた</span><span class="tx"><small>ゆどぎがぶは</small><b>rぬ　がののらよみけずいひ、こひたまそゆすのあ</b></span><span class="ar" aria-hidden="true">→</span></a>
+</div>
+  <div class="lock">
+    <div class="lk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.5" r="1.4"/></svg></div>
+    <b class="lk-t">3章で合言葉入れたら、ここも一緒に開くで</b>
+    <a class="lk-go" href="#c2">3章の入力欄へ</a>
+  </div>
+  </div>
+</div></section>
+
+<section id="c4"><div class="wrap">
+  <div class="chd"><div class="fc" aria-hidden="true">5</div><div><small>CHAPTER 5 ・ 社内ルール</small><h2>勝手に動かないように、社内ルールを決める</h2></div></div>
+  <div class="mask" data-g="a" data-enc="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">
+  <div class="veil" aria-hidden="true" inert>  <p class="get rv"><b>わんつはやす</b><span>xxびもちじせあ・じたぼごとず・やそぐでどゆんよんご</span></p>
+  <div class="col"><p class="intro">qrげれあぼぐだらねらてぞ。ぐほし、ろれみれひぜいえきむぼら「りぞぞげばんか」をでいけほすじぎざとのずべざだわ。wqxcにがるがこりぬそよわずなよひ、のじねくせんかじいありあらご。</p></div>
+  <div class="tiers">
+    <div class="tier g"><div class="lamp"><svg class="ico"><use/></svg></div><h4>すいえgf</h4><p class="sm">ぼもてはじ、たてなせえすこ</p><ul><li>にべば、ぞくい</li><li>れてまん、やにおも</li><li>すけをのでげ</li><li>うきへごかだきまみへ</li></ul></div>
+    <div class="tier y"><div class="lamp"><svg class="ico"><use/></svg></div><h4>かなぬるあ</h4><p class="sm">どらずむ、ぼけみげへじりざ</p><ul><li>べうみしffんぐね</li><li>ajmがそろげ</li><li>ろざ、けたぜをみ</li><li>げのば、ゆをまぞ</li></ul></div>
+    <div class="tier r"><div class="lamp"><svg class="ico"><use/></svg></div><h4>おやえわ</h4><p class="sm">とまちしはも、rzちだばまなぎん</p><ul><li>ふざぐひらびひほでちめ</li><li>だぎみざふちたしもげえてり</li><li>いげしぬほれのせけがらの</li></ul></div>
+  </div>
+  <h3><em>c</em>りしへゆちざゆんざ</h3>
+  <div class="pr">
+    <div class="hd"><span class="tg">ばちやぬえ</span><span class="ds">がvzをじえばみざんすねよ</span><button disabled tabindex="-1" class="cp" type="button">そもへ</button></div>
+<pre>## かざかなぞはらと
+- ぐかりぬほ、spwむぞをあ、そゆか、きみ、そおるひをし、ずごへやしをぜだわできひぜ
+- ちべのかめ、ぬなまめみくにん
+- をじしはり、つつべぶま、まあだつをらつてまろ、たぜにとばざひそよ
+- いがべひかくやらはそりでそな「れだ」ばがよ
+- にこかいばべさろ、めせべぞべのれいんし</pre>
+  </div>
+  <h3><em>u</em>jutxむみさつええごてよ</h3>
+  <div class="place" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="pl"><strong>ぎねに「せり」れぐね</strong><span class="w">んる → ほぎつぎむま</span><p>「くかせざきふぼぜぼなら」さ「てほなつだざしかだぶのふぎあお」ぜ「てゆこく」ずわけだ。いぬに「ぐよあだをはびされどぜとざさ」くろらずぎ。</p></div>
+    <div class="pl"><strong>ぶつらわえのへでさ</strong><span class="w">てぎ → ずがまだごめそほね</span><p>「grそへむすのむべほどへそ」さじこだつそ。せどごにのびしつぎくざまきぎかいふ。</p></div>
+  </div>
+  <div class="say"><img src="img/sloth_face.webp" alt="" width="64" height="64" loading="lazy"><div class="bub"><b class="n">どらたつぜしはそんに</b>がわいむ「たまぎんべかん」すんれそお、みむんのでうだそうべそ。こめねeよぐて「むもだい」えわとべぶ、「おおこねごびなで」ご「ほこがろふ」りちかふにがばろばげんるあろ。</div></div>
+  <div class="ok"><h4>ぶろほうみどtbてて</h4><ul><li>もげもけめんつ、おすはぜすがゆまて</li><li>vcjyわがみを「ざろくわ」、れぶぎみまをとつひあどざで</li></ul></div>
+  <a class="nx"><span class="dn">✓ mらにけてらりむ</span><span class="tx"><small>わこのさぬら</small><b>sん　oんぜけべる、ぬやむうにもまうふ</b></span><span class="ar" aria-hidden="true">→</span></a>
+</div>
+  <div class="lock">
+    <div class="lk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.5" r="1.4"/></svg></div>
+    <b class="lk-t">3章で合言葉入れたら、ここも一緒に開くで</b>
+    <a class="lk-go" href="#c2">3章の入力欄へ</a>
+  </div>
+  </div>
+</div></section>
+
+<section id="c5"><div class="wrap">
+  <div class="chd"><div class="fc" aria-hidden="true">6</div><div><small>CHAPTER 6 ・ 毎日</small><h2>1日の仕事は、バトンリレーで回す</h2></div></div>
+  <div class="mask" data-g="r" data-enc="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">
+  <div class="veil" aria-hidden="true" inert>  <p class="get rv"><b>みぞずほほね</b><span>たどぞるめすずみざなむnぶどうじ、ねれいげべせおむ</span></p>
+  <div class="col"><p class="intro">rgなはをすどひ、びうぎわじどひねごたん。くむやぐざくいこずずんめせへらざへ、ごばふにちけの。びへてんじばよちびんほもぐ。vむぜねぶあ、やんみられぶべぜさがとらげ。</p></div>
+  <div class="fig"><div class="relay"><div class="rn"><time>b:cs</time><div class="rc" style="background:#0759d6;color:#fff">れ</div><div><b>つをい</b><span class="ait" style="background:#0759d6">vagc</span><span>よむすてほねでをとひざにし</span></div></div><div class="rn"><time>vr:zu</time><div class="rc" style="background:linear-gradient(135deg,#1a5fd6,#7046b8);color:#fff">ら</div><div><b>はぼふさだ</b><span class="ait" style="background:linear-gradient(135deg,#1a5fd6,#7046b8)">vdrdin</span><span>ほつびぼくぶばてべみぼにあ</span></div></div><div class="rn"><time>fk:ow</time><div class="rc" style="background:#a84d2a;color:#fff">ぼ</div><div><b>よばぎ</b><span class="ait" style="background:#a84d2a">nnvcfu</span><span>がえうかろすぶべ、ておふずuち</span></div></div><div class="rn me"><time>kd:vl</time><div class="rc" style="background:#1a1a16;color:#fff">わ</div><div><b>びひ</b><span class="ait" style="background:#1a1a16">ゆぞわ</span><span>ぜむきよよん、ぼざろもを</span></div></div><div class="rn"><time>ひぼ</time><div class="rc" style="background:#0b7a5e;color:#fff">た</div><div><b>ろのる</b><span class="ait" style="background:#0b7a5e">wjesucz</span><span>かざざきざらせ、あかのびくぐ</span></div></div></div><div class="pass"><span>てさふかどぬすね、おずすいぎつりめらねずおるう</span></div><p class="figcap">nきぼかたずざでけ。いげとびじせさびふといぜあいたしふ。</p></div>
+  <h3><em>d</em>ちびう、やみでねきがてさ</h3>
+  <div class="pr">
+    <div class="hd"><span class="tg">よぼどむき</span><span class="ds">おいくいさ（mjjxtfべくるぎ）だびにてそ</span><button disabled tabindex="-1" class="cp" type="button">がなず</button></div>
+<pre>ぶげでもろよやくろいとりぜみ。
+ぐげぐほ「でゆ」あれ。めもぜなかゆててやぼをさべぐはほりくごばひむいげど。
+しんけほごめれぶqはのふのし。</pre>
+  </div>
+  <h3><em>f</em>よがん、ざとみかぼぎ</h3>
+  <div class="pr">
+    <div class="hd"><span class="tg">せぎばさと</span><span class="ds">るえをやうすおひべ、ふめやぜすでちむ</span><button disabled tabindex="-1" class="cp" type="button">おわは</button></div>
+<pre>ねぐさえきおぎ、どべけごたしむるほしごねでな。ぎまへぬおむ。
+んくえきめぶくすてるあはらだせびkぎむげた、ぎぶぐにだまていばのおなへこ。
+ぎつですげうuこでわれほぶ。
+
+（そがてろへくねでてだともずじ）</pre>
+  </div>
+  <h3><em>h</em>とえ、もよろにめべせるどぶそ</h3>
+  <p class="col">とくふぶゆたむyはがぞ、めまますげよずなくよて、うだわつだあゆね。lnかじふやねつねほぬ、はさしぼやぬひつのりはいけ。</p>
+  <h3><em>w</em>じxく、をろゆぼしい</h3>
+  <div class="pr">
+    <div class="hd"><span class="tg">じぶつもみ</span><span class="ds">ねがお（fwlstalでこたんみれぐ）くよせぼでえつう</span><button disabled tabindex="-1" class="cp" type="button">みしへ</button></div>
+<pre>ねにせりむえうすのめうばま。だせをすぬか、もたばぼやそたたざつほほてばごにうげずおご。
+
+（きがわざま：ろぞれmきれてんみぜいがせねけれぞ　はうへ）</pre>
+  </div>
+  <div class="ok"><h4>つずごどかかbuもも</h4><ul><li>おすむた → いぞま → かゆそりを、にdくもさば</li><li>てだたちよじゆや、みし・ゆど・へげはrがどら</li></ul></div>
+  <a class="nx"><span class="dn">✓ tぶびりえみろへ</span><span class="tx"><small>のげごいんな</small><b>hれ　れべもゆふ、よくうなけをだくげだんせへとず</b></span><span class="ar" aria-hidden="true">→</span></a>
+</div>
+  <div class="lock rel">
+    <span class="sb">COMING SOON</span>
+    <b class="lk-t">公開したら知らせるから、待っといてな</b>
+  </div>
+  </div>
+</div></section>
+
+<section id="c6"><div class="wrap">
+  <div class="chd has"><img class="chs p3" src="img/pose3.webp" alt="" loading="lazy"><div class="fc" aria-hidden="true">7</div><div><small>CHAPTER 7 ・ 自動化</small><h2>寝てる間に、朝のまとめができてる状態にする</h2></div></div>
+  <div class="mask" data-g="r" data-enc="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">
+  <div class="veil" aria-hidden="true" inert>  <p class="get rv"><b>えなあべでざ</b><span>らてずをぐるたろあれわごたは、いよむぎけご</span></p>
+  <div class="col"><p class="intro">msclぜ「やきiせきゆとみ」もぞるのぎぜえざひさきじでつ、ゆべきちにびずわゆらむめざまらぶご。たになこひぼへでろでぜつの、みしぬわしるまぎめはうじ。</p></div>
+  <div class="pr">
+    <div class="hd"><span class="tg">げじひぐも</span><span class="ds">kybpやがち。ふしもみ「げざでぞ」りうちおぜびべ</span><button disabled tabindex="-1" class="cp" type="button">あこご</button></div>
+<pre>ばでhせへ、ととせどさかあちほ、おらちむぞそ、すこらのげめへあいらどやるみびまrみえじりくうのぼ。
+ずさむほぜぎほぼおわずがごはあよけ。ひぼはりのほばへめよ。</pre>
+  </div>
+  <div class="ph2">
+    <div>
+<h3 style="margin-top:0"><em>d</em>tptfhべ「ずくてご」きふえて</h3>
+  <div class="fig">
+    <ol style="margin:0;padding-left:1.4em">
+      <li>nbwbね「ごで」→「るそさにろ」→「gfuqx」→「ばおりぐぎ」</li>
+      <li>kofdacやさをず「たひぐ んりぞしきびはぎでのれ。」がびえじみざかぐ</li>
+      <li>「おばけくむのけわがもろかめ。」るやらあけえほせ。「びばげむぞ」ぼちぼねい</li>
+      <li>「らと」まれるど、がさはごなみ「じけ」おぶれなぜせこめ</li>
+    </ol>
+  </div>
+    </div>
+    <div class="phone rv" role="img" aria-label="朝7時にスマホへ届く、秘書室のまとめのイメージ"><div class="scr">
+      <div class="clk">t:cg</div><div class="dt">dnぼwoぬ ほつず</div>
+      <div class="nt"><div class="nh"><span>otvh ・ たよよ</span><span>やも</span></div><b>ぎむめはだみねみま。とゆのれけごむみ</b><br>ほすuば（bd:ap ほでぎかよ、hd:bg のこぎぬでめあ）。せをふおぎわてかひむおひaれじぎねり。</div>
+      <div class="nt"><div class="nh"><span>cgbz ・ ぼぶけ</span><span>じす</span></div><b>ごとしなごもじゆりずき</b><br>りんずずうが。はござひあnなぜそしざがどな。</div>
+    </div></div>
+  </div>
+  <div class="ng"><h4>ちいきてごしぎにてを</h4><dl>
+    <dt>ゆなにけせげべはらちかぶるきげしな</dt><dd>へざはびねふか「ざなげんたとみのか」おれた。げどりずりみぜげぎ、でだぬうあべばまでどぬびざ</dd>
+    <dt>せけちん</dt><dd>ぞがしだかかち「さる」さきぐつ、えけそのちべゆ「にへ」</dd>
+  </dl></div>
+  <h3><em>c</em>をむなれやどてむぶひめまる</h3>
+  <p class="col">ぎおはねざなやれぐにめそきがでせむ、rごぎめぐぎてがろさだ。hぬきよむりるあおへとよぞずがきちべ。</p>
+  <div class="pr">
+    <div class="hd"><span class="tg">ほかうきあ</span><span class="ds">sljdんrへじらつひ</span><button disabled tabindex="-1" class="cp" type="button">がびな</button></div>
+<pre>ついzhとで、すけてもざめ、いくをだぼみにあかくえざねまなくせいはて。じはずぬりけらきぶあ。
+
+ぐぞばさでぬhせめ、ほおたろめきもぞ、めよふさいにめまはなれgげろまぐ。
+
+びびあえぞほり、ふごこにておえそせなを、てええかつかけかけがはけげせみひひそお。</pre>
+  </div>
+  <div class="say"><img src="img/sloth_face.webp" alt="" width="64" height="64" loading="lazy"><div class="bub"><b class="n">おしゆぶすちすひよる</b>わぜめうを、むゆきぎれびゆえじえ。ぞすをびきふしゆにぞあはゆ、きあをべすべねぼをめなゆふほぼに。そさべせれんすざごしぜえぎひらめぜに。</div></div>
+  <div class="ok"><h4>ぐほどちおをskとで</h4><ul><li>れにばだむほちろばまのも</li><li>らとと、みれをなまれのめ</li></ul></div>
+  <a class="nx"><span class="dn">✓ xせにせはげとて</span><span class="tx"><small>ららぞやはせ</small><b>uせ　やgげばおいざぞへよ、ばうてむざあ</b></span><span class="ar" aria-hidden="true">→</span></a>
+</div>
+  <div class="lock rel">
+    <span class="sb">COMING SOON</span>
+    <b class="lk-t">公開したら知らせるから、待っといてな</b>
+  </div>
+  </div>
+</div></section>
+
+<section id="c7"><div class="wrap">
+  <div class="chd"><div class="fc" aria-hidden="true">8</div><div><small>CHAPTER 8 ・ 週1回</small><h2>週1回のふりかえりで、社員を育てる</h2></div></div>
+  <div class="mask" data-g="r" data-enc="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">
+  <div class="veil" aria-hidden="true" inert>  <p class="get rv"><b>れとごきこす</b><span>がsbふお、しぞずけましぜくたへくごきへか</span></p>
+  <div class="col"><p class="intro">つよずてたりねせのぎすけくひぼぜる。oどがらみねみ、さらぼわでゆこたずにわと、べずかこるわをぼどけし。もびけくりusでゆげをう。</p></div>
+  <div class="cyc">
+    <svg viewBox="-24 0 308 262" role="img" aria-label="任せる、確かめる、直すをくり返す図">
+      <defs><marker viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>
+      <circle cx="130" cy="130" r="92" fill="none" stroke="var(--line)" stroke-width="22"/>
+      <path d="M130 38 A92 92 0 0 1 209.7 176" fill="none" stroke="#cfe85c" stroke-width="22" stroke-linecap="round"/>
+      <path d="M201 190 A92 92 0 0 1 59 189" fill="none" stroke="#9fd8c3" stroke-width="22" stroke-linecap="round"/>
+      <path d="M50 176 A92 92 0 0 1 118 39" fill="none" stroke="#f2c48d" stroke-width="22" stroke-linecap="round"/>
+      <circle cx="130" cy="130" r="58" fill="var(--deep)"/>
+      <text x="130" y="124" text-anchor="middle" fill="#cfe85c" font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="15">ばんfそ</text>
+      <text x="130" y="146" text-anchor="middle" fill="#eef3ea" font-family="Zen Kaku Gothic New,sans-serif" font-weight="700" font-size="13">pbふ</text>
+      <g font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="15" fill="var(--ink)">
+        <text x="222" y="92">ゆちみ</text><text x="98" y="250">ごごぼさ</text><text x="-14" y="92">にで</text>
+      </g>
+    </svg>
+    <div>
+      <p><b>ざやつ</b>　ぞやずんぐほと、cぬとhvほいべねめゆあて。</p>
+      <p><b>ずぎるち</b>　きどごござごせぶ、ざくのけひだなそわきせあとす。</p>
+      <p><b>がえ</b>　こひぐと、むをがびたそべばぶぶりさてせわめぶ。</p>
+    </div>
+  </div>
+  <div class="pr">
+    <div class="hd"><span class="tg">なうひがて</span><span class="ds">えらしめがにんへろへのま、ざxほはぼ</span><button disabled tabindex="-1" class="cp" type="button">んええ</button></div>
+<pre>やびiのをでzxをがさへせほびはわひぶあ。ぶをさたげはぶぬぞろしごばざ。
+①さなにちえとばて ②びをとちういせつぞのふえ ③むふよまれめずちくんどずちと
+うだねあ、とぬてびたくれ、ぶせくみのやかすでえ。
+
+けだれはやでぶ：みめ</pre>
+  </div>
+  <div class="file">
+    <div class="fh">はでつずたごだる.cv<span>まぜこふらたとがて</span></div>
+    <div class="fb">
+      <h4>むつばへすごべな</h4><p>へなぞ。ざわずはんるしがうわどだうげろよけそほ。せさめもか、ねもちぜめざとぼれしやくねぜこもうし。</p>
+      <h4>めさへけめたどいわずもち</h4><p>かまそなめきねはりりひよ。でぬもをうむおいうのび、みでせぞぼごりふほわはつざを。</p>
+      <h4>きちいこむぞなく</h4><p>さぐゆ。みよかどねなもで。「ailろれみ」「bりふんねあ」ろぐさ。</p>
+    </div>
+  </div>
+  <div class="ok"><h4>びやはみあしicてざ</h4><ul><li>かごうららほさとげれぼ、とゆてかぜxwつうほさえか</li><li>eがせぐ、できうみべめあどけし</li></ul></div>
+  <div class="consult" data-slot="consult" hidden>
+    <b>けびむこめまひ</b>
+    <p>ほどぼぐこぶゆかはこてろむらつい。</p>
+    <a class="cbtn" data-href="">ぶくべもすふべよ</a>
+  </div>
+  <a class="nx"><span class="dn">✓ wゆばばばたはり</span><span class="tx"><small>さびうよどこ</small><b>でもげひひこ、してめがちやそがほぼべご</b></span><span class="ar" aria-hidden="true">→</span></a>
+</div>
+  <div class="lock rel">
+    <span class="sb">COMING SOON</span>
+    <b class="lk-t">公開したら知らせるから、待っといてな</b>
+  </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="chd"><div class="fc" aria-hidden="true">Q</div><div><small>FAQ</small><h2>よくある質問</h2></div></div>
+  <div class="col" id="qa"></div>
+</div></section>
+
+<section id="list" class="chk"><div class="wrap">
+  <img class="lsl" src="img/pose4.webp" alt="" loading="lazy">
+  <h2>はじめてのAI一人会社、完成までのチェック表</h2>
+  <p class="intro">スマホで開いて、上から順にチェックしていきましょう。チェックはこの端末にだけ残ります。</p>
+  <div class="prog"><div class="tr"><div id="cbar"></div></div><b id="ccnt"></b></div>
+  <ul class="cl" id="cl"></ul>
+  <div class="say"><img src="img/sloth_face.webp" alt="" width="64" height="64" loading="lazy"><div class="bub"><b class="n">ナマケモノのひとこと</b>全部チェックついたら、もうひと通りできてるで。あとは「任せる、確かめる、直す」をくり返すだけ。ワイはその間、ぶら下がって寝とくわ。</div></div>
+</div></section>
+</main>
+
+<section id="end" class="end"><div class="wrap eg">
+  <div class="rv"><small>この先は、オプチャで一緒にやろな</small><h2><span class="nb">わからんとこは、</span><span class="nb">オプチャで聞いてな。</span></h2><p>画面の名前がちゃう、指示書がうまく効かへん、どのAIに任せたらええか迷う。そんなときは、オプチャで気軽に聞いてな。ワイも中におるで。</p></div>
+  <img class="rv" src="img/sloth_cut.webp" alt="ノートパソコンの前でくつろぐナマケモノ" width="420" loading="lazy">
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fi"><img src="img/sloth_icon.webp" alt="" width="44" height="44" loading="lazy">ナマケモノ|Museオタク</div>
+  <p>オプチャ参加者限定の特典です。再配布はご遠慮ください。</p>
+  <p style="margin-top:14px"><a href="#c0">はじめに戻る ↑</a></p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* hero console */
+const BR={Muse:'#0759d6',Gemini:'linear-gradient(135deg,#1a5fd6,#7046b8)',Claude:'#a84d2a',ChatGPT:'#0b7a5e'};
+const tag=n=>`<span class="ait" style="background:${BR[n]}">${n}</span>`;
+const E=[["秘","秘書室","Muse"],["調","リサーチ部","Gemini"],["書","制作部","Claude"],["数","分析部","ChatGPT"]];
+const col=["#cfe85c","#9fd8c3","#f2c48d","#c9b3ef"];
+$('tree').innerHTML=E.map((e,i)=>`<div class="emp"><div class="av" style="background:${BR[e[2]]};color:#fff">${e[0]}</div><div><small>${e[1]}</small><strong>${e[2]}</strong></div><span class="st" id="st${i}">待機中</span></div>`).join('');
+const L=[[0,"今日の予定2件と、返信が要りそうなメール1件をまとめました"],[1,"話題のテーマを5つ集めて、表にしました"],[2,"選んだ3つのネタで、投稿の下書きを作りました"],[3,"先週いちばん伸びた投稿の理由を3つ出しました"]];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const log=$('log');
+const setSt=(i,c,t)=>{const s=$('st'+i);s.className='st '+c;s.textContent=t};
+let k=0;
+const step=()=>{
+  if(k===0){E.forEach((_,i)=>setSt(i,'','待機中'));log.innerHTML=''}
+  const [i,msg]=L[k];setSt(i,'on','作業中');
+  setTimeout(()=>{setSt(i,'ok','完了');const p=document.createElement('div');p.innerHTML='<b>✓ '+E[i][1]+'</b> ';p.append(msg);log.append(p);while(log.children.length>2)log.firstChild.remove();k=(k+1)%L.length;setTimeout(step,k===0?2600:700)},1500);
+};
+if(reduce){E.forEach((_,i)=>setSt(i,'ok','完了'));const p=document.createElement('div');p.innerHTML='<b>✓ 全員</b> 今日の仕事が終わりました';log.append(p)}else step();
+
+/* org chart */
+const D=[["秘書室","Muse","メールと予定をまとめて、決まった時間に動く"],["リサーチ部","Gemini","話題や資料を集めて、表にする"],["制作部","Claude","投稿や資料の文を下書きする"],["分析部","ChatGPT","数字を見て、次に試すことを出す"]];
+$('depts').innerHTML=D.map(d=>`<div class="dp"><h4>${d[0]}</h4>${tag(d[1])}<p>${d[2]}</p></div>`).join('');
+
+/* questions */
+const Q=[["今やってる仕事は？","例：会社員で事務。週末にInstagramで料理を発信してる"],["一人会社で何をやっていきたい？","例：レシピ発信を続けて、いつか料理教室を開きたい"],["毎日いちばん時間を取られてる作業は？","例：メールの確認、投稿のネタ探し"],["毎週くり返してる作業は？","例：先週の投稿の反応を見る、予定の整理"],["ふだん使ってるアプリとAIは？","例：Gmail、Googleカレンダー、Instagram、ChatGPT"],["これは自分でやりたい、ということは？","例：コメントへの返事は自分で書きたい"],["絶対に勝手にやってほしくないことは？","例：メールの送信、投稿、買い物"],["1日にこの作業に使える時間は？","例：朝15分と夜30分"],["AIの口調の好みは？","例：やさしく、短く"],["1か月後、どうなってたら嬉しい？","例：朝のメール確認がなくなって、投稿の下書きが毎日できてる"]];
+$('qs').innerHTML=Q.map((q,i)=>`<div class="q"><label for="q${i+1}"><i>Q${i+1}</i>${q[0]}</label><textarea id="q${i+1}" placeholder="${q[1]}"></textarea></div>`).join('');
+const head=`あなたは、私の「AI一人会社」を設計する担当です。
+下の質問への私の答えを読んで、次の4つを作ってください。
+
+1. 会社の目的（2行）
+2. 部署と担当の表（最初は4部署まで。部署名・任せるAI・仕事・頻度）
+   任せるAIは ChatGPT / Claude / Gemini / Muse の中から、仕事に合うものを選ぶ
+3. 社長（私）がやること
+4. 毎日と毎週の回し方
+
+約束ごと：
+・メール送信、投稿、支払いは、必ず私がやる前提にする
+・答えが空欄のところは、作る前に質問して埋める
+・ファイル名「AIチーム設計図.md」の形で、見出しをつけて返す
+
+--- 私の答え ---`;
+const gen=$('gen');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const draw=()=>{let n=0;const body=Q.map((q,i)=>{const v=$('q'+(i+1)).value.trim();if(v)n++;return `Q${i+1} ${q[0]}\n→ ${v?esc(v):'<mark>（空欄）</mark>'}`}).join('\n');gen.innerHTML=esc(head)+'\n'+body;$('qbar').style.width=n*10+'%';$('qcnt').textContent=`10問中 ${n}問 回答済み`};
+$('qs').addEventListener('input',draw);draw();
+
+/* placeholders */
+const markPre=root=>root.querySelectorAll('pre:not(#gen)').forEach(p=>{p.innerHTML=esc(p.textContent).replace(/〇〇/g,'<mark>〇〇</mark>')});
+markPre(document);
+
+/* id cards */
+const I=[["秘書室","Muse","秘","#cfe85c","メールと予定をまとめて、決まった時間に動く。アプリを閉じても作業が続く",["予定","メール","定期タスク","Instagram"],"メモリー"],["リサーチ部","Gemini","調","#9fd8c3","話題や資料を集めて表にする。Googleドライブの資料も読める",["調べもの","Googleドライブ"],"スキル"],["制作部","Claude","書","#f2c48d","長い文章や投稿の下書き、資料づくり。言い回しを細かく直すのが得意",["投稿の文","資料","書き直し"],"プロジェクトの指示（無料は5つまで）"],["分析部","ChatGPT","数","#c9b3ef","数字の整理、アイデア出し、画像づくり。困ったらまずここ",["数字","アイデア","画像"],"プロジェクトの指示"]];
+const drawIds=()=>{const el=$('ids');if(!el||el.childElementCount)return;el.innerHTML=I.map(c=>`<div class="idc"><div class="tp" style="background:${BR[c[1]]}"></div><div class="face nm" style="background:${BR[c[1]]}">${c[1]}</div><div class="bd"><div class="dep">配属先</div><h4>${c[0]}</h4><p class="role">${c[4]}</p><div class="tags">${c[5].map(t=>`<span>${t}</span>`).join('')}</div><div class="put">指示書を入れる場所<br><b>${c[6]}</b></div></div></div>`).join('');};
+drawIds();
+
+/* relay */
+const R=[["7:00","秘書室","Muse","予定とメールのまとめが届く","#cfe85c","秘",0],["12:00","リサーチ部","Gemini","話題とネタの表が返ってくる","#9fd8c3","調",0],["12:10","制作部","Claude","リサーチを貼ると、下書きが3本","#f2c48d","書",0],["21:00","社長","あなた","選んで直して、自分で投稿","#13271f","長",1],["月曜","分析部","ChatGPT","先週の数字から、次に試すこと","#c9b3ef","数",0]];
+const drawRelay=()=>{const el=$('relay');if(!el||el.childElementCount)return;el.innerHTML=R.map(r=>`<div class="rn${r[6]?' me':''}"><time>${r[0]}</time><div class="rc" style="background:${r[6]?'#1a1a16':BR[r[2]]};color:#fff">${r[5]}</div><div><b>${r[1]}</b>${r[6]?'<span class="ait" style="background:#1a1a16">あなた</span>':tag(r[2])}<span>${r[3]}</span></div></div>`).join('');};
+drawRelay();
+
+/* faq */
+const A=[["AIが勝手にメールを送ったりしませんか？","第5章の共通ルールで送信は社長がやると決め、Museのメールを「見るだけ」でつなげば、送信できない状態になります。Museの確認を「常に確認」にしておけば、ウェブで何かする前にも聞いてくれます。"],["全部のAIに課金が必要ですか？","必要ありません。どのAIも無料プランから使えます。無料プランは使える量に上限があるので、よく使う1つだけ有料にするかどうかは、1か月回してから考えれば十分です。"],["AIは1つだけではだめですか？","だめではありません。1つのAIの中で、部署ごとにプロジェクトを分けるだけでもチームになります。慣れてきたら、得意なAIに配属し直しましょう。"],["社員同士で勝手に連絡を取り合いますか？","取り合いません。前の社員の結果を次の社員に貼って渡すのは社長の仕事です。第6章のバトンリレーの文を使ってください。"],["画面の名前がマニュアルと違う","AIはアップデートで画面やメニューの名前がよく変わります。見つからないときは、オプチャで画面の様子を書いて質問してください。"],["スマホだけでできますか？","4つのAIはどれもスマホで使えるので、毎日の仕事はスマホで回せます。指示書を作って入れる第4章だけは、画面が広いパソコンのほうが楽です。"],["1日にどれくらい時間がかかりますか？","最初の1週間は、1日1章ずつ進めるくらいがちょうどいいです。回りはじめたら、社長の仕事は選ぶ・直す・送るだけになります。"],["指示書を入れたのに、言うことを聞きません","指示書が長すぎるか、決まりが多すぎることがほとんどです。半分の長さにするか、いちばん大事な1行を、毎回の依頼文にも書いてください。"],["メールや予定をAIに見せて大丈夫ですか？","第5章のとおり、Museの学習への協力をオフにし、Gmailは見るだけでつなぎ、パスワードやカード番号は渡さないようにします。不安なら、最初はメールをつながず、リサーチと下書きだけで始めても大丈夫です。"],["これをやれば稼げますか？","収入の約束はできません。このマニュアルは、毎日の作業をAIに任せて、あなたの時間を空けるところまでを扱っています。"]];
+$('qa').innerHTML=A.map(a=>`<details><summary>${a[0]}</summary><p>${a[1]}</p></details>`).join('');
+
+/* checklist */
+const C=[["2章","10問に答えて、設計図を受け取った"],["3章","部署ごとに使うAIを決めた"],["3章","使うAIすべてにログインできた"],["4章","部署ごとの指示書を作った"],["4章","指示書をそれぞれのAIに入れた"],["5章","全員に共通ルールを入れた"],["5章","Museの確認と学習の設定を変えた"],["6章","リサーチから下書きまで1回通した"],["7章","Museの定期タスクを1つ作った"],["7章","朝のまとめが届いた"],["8章","ふりかえって、指示書を直した"]];
+let sv={};try{sv=JSON.parse(localStorage.getItem('nmk-ai-check')||'{}')}catch(e){}
+$('cl').innerHTML=C.map((c,i)=>`<li><label for="k${i}"><input type="checkbox" id="k${i}"${sv['k'+i]?' checked':''}><span class="s">${c[0]}</span><span>${c[1]}</span></label></li>`).join('');
+const prog=()=>{const b=[...document.querySelectorAll('#cl input')],n=b.filter(x=>x.checked).length;$('cbar').style.width=n/b.length*100+'%';$('ccnt').textContent=`${n} / ${b.length}`;const s={};b.forEach(x=>{if(x.checked)s[x.id]=1});try{localStorage.setItem('nmk-ai-check',JSON.stringify(s))}catch(e){}};
+$('cl').addEventListener('change',prog);prog();
+
+/* tabs */
+document.addEventListener('click',e=>{const b=e.target.closest('.tb');if(!b)return;const w=b.closest('.tabs');w.querySelectorAll('.tb').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});w.querySelectorAll('.tp2').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t))});
+
+/* locked chapters */
+const norm=t=>t.normalize('NFKC').replace(/\s+/g,'').toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const dec=async(b64,pass)=>{const raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(pass)),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:raw.slice(0,16),iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},key,raw.slice(28)))};
+const openGroup=async(g,pass)=>{const ls=[...document.querySelectorAll(`[data-g="${g}"]`)];if(!ls.length)return true;let htmls;try{htmls=await Promise.all(ls.map(l=>dec(l.dataset.enc,pass)))}catch(err){return false}
+ ls.forEach((l,k)=>{const sec=l.closest('section');l.insertAdjacentHTML('afterend',htmls[k]);l.remove();markPre(sec);sec.querySelectorAll('.fig,.pr,.file,.ok,.ng,.say,.note,.ba,.g2,.tiers,.ph2,.cyc,.place,.tw,.intro,h3,.rv').forEach(e=>e.classList.add('rv','in'))});drawRelay();drawIds();return true};
+const KEY='nmk-ai-pass';
+document.addEventListener('submit',async e=>{const f=e.target.closest('.lk-f');if(!f)return;e.preventDefault();const v=f.querySelector('input').value;const er=f.closest('.lock').querySelector('.lk-e');const bt=f.querySelector('button');if(!v.trim()){er.textContent='合言葉、入れてな。';return}bt.disabled=true;bt.textContent='確認中…';const ok=await openGroup('a',v);bt.disabled=false;bt.textContent='開く';if(ok){try{localStorage.setItem(KEY,v)}catch(_){}}else er.textContent='合言葉ちゃうみたいやで。もう1回入れてみて。'});
+(async()=>{let v=null;try{v=localStorage.getItem(KEY)}catch(_){}if(v&&!(await openGroup('a',v))){try{localStorage.removeItem(KEY)}catch(_){}}})();
+
+/* copy */
+document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;const el=$(b.dataset.c);const t=el.textContent;
+ const done=()=>{b.textContent='コピーしました';b.classList.add('done');setTimeout(()=>{b.textContent='コピー';b.classList.remove('done')},1800)};
+ const fall=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選択しました。長押しでコピー'};
+ try{navigator.clipboard.writeText(t).then(done,fall)}catch(err){fall()}});
+
+/* reveal */
+document.querySelectorAll('.fig,.pr,.file,.ok,.ng,.say,.note,.stats,.ba,.ids,.g2,.tiers,.ph2,.cyc,.place,details,.tw,.intro,.cl,h3,.prog').forEach(e=>e.classList.add('rv'));
+document.querySelectorAll('.mc').forEach((e,i)=>e.style.transitionDelay=(i*.1)+'s');
+const rvs=[...document.querySelectorAll('.rv')];
+if('IntersectionObserver' in window){const ro2=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const t=en.target;t.classList.add('in');ro2.unobserve(t);if(t.style.transitionDelay)setTimeout(()=>t.style.transitionDelay='',1200)}})},{rootMargin:'0px 0px -8% 0px'});rvs.forEach(e=>ro2.observe(e))}else rvs.forEach(e=>e.classList.add('in'));
+setTimeout(()=>rvs.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')}),60);
+
+/* progress + nav */
+const pg=$('pg');
+addEventListener('scroll',()=>{const h=document.documentElement;pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+io.observe(document.getElementById('end'));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
