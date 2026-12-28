@@ -601,3 +601,4 @@ section:hover .chs{animation:wig .8s ease}
 .lk-line:hover{background:#eafbf1}
 .lk-line[href="#"]{pointer-events:none;opacity:.6}
 @media(max-width:420px){.lk-line{margin-left:0}}
+.mini{min-width:0}
